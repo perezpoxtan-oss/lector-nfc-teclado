@@ -306,4 +306,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$NOMBRE" --verify-tag --title "$NOMBRE" --notes-file "$RUNNER_TEMP/notas.md" "$RUNNER_TEMP"/release/*
+          # Si el release ya existe (creado a mano en GitHub con la etiqueta), se le suben
+          # los archivos y las notas; si no, se crea.
+          if gh release view "$NOMBRE" >/dev/null 2>&1; then
+            gh release edit "$NOMBRE" --title "$NOMBRE" --notes-file "$RUNNER_TEMP/notas.md"
+            gh release upload "$NOMBRE" "$RUNNER_TEMP"/release/* --clobber
+          else
+            gh release create "$NOMBRE" --verify-tag --title "$NOMBRE" --notes-file "$RUNNER_TEMP/notas.md" "$RUNNER_TEMP"/release/*
+          fi
