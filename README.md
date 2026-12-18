@@ -2,6 +2,10 @@
 
 [Español](#español) · [English](#english)
 
+**Descargas / Downloads:** [Releases](https://github.com/perezpoxtan-oss/lector-nfc-teclado/releases)
+
+**Firma de código / Code signing:** Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) (Windows `.exe`, once approved — see [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)).
+
 ---
 
 ## Español
