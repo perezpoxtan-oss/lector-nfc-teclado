@@ -1,0 +1,8 @@
+# Lo genera la compilación (íconos y versión de Windows) y los ejecutables
+*.syso
+*.exe
+/lector-nfc-teclado
+/lector-nfc-teclado-*
+*.app/
+*.zip
+*.dmg
